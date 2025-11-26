@@ -1,0 +1,841 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>AspiraGlory - Gallery</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(
+                    135deg,
+                    #1e3c72 0%,
+                    #2563eb 50%,
+                    #fbbf24 100%
+                );
+                min-height: 100vh;
+            }
+
+            /* Add padding to prevent content from hiding under fixed navbar */
+            .page-wrapper {
+                padding-top: 140px;
+                padding-bottom: 40px;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .container {
+                max-width: 1400px;
+                margin: 0 auto;
+            }
+
+            header {
+                text-align: center;
+                margin-bottom: 60px;
+                background: rgba(255, 255, 255, 0.95);
+                padding: 50px 40px;
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                backdrop-filter: blur(10px);
+            }
+
+            h1 {
+                color: #1e3c72;
+                font-size: 3em;
+                margin-bottom: 15px;
+                font-weight: 700;
+            }
+
+            .subtitle {
+                color: #fbbf24;
+                font-size: 1.3em;
+                font-weight: 600;
+                margin-bottom: 10px;
+            }
+
+            .description {
+                color: #475569;
+                font-size: 1.1em;
+                line-height: 1.6;
+                max-width: 800px;
+                margin: 0 auto;
+            }
+
+            .gallery-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 25px;
+                margin-top: 40px;
+            }
+
+            .gallery-item {
+                position: relative;
+                border-radius: 15px;
+                overflow: hidden;
+                cursor: pointer;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+
+            .gallery-item:hover {
+                transform: translateY(-15px) scale(1.03);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+                z-index: 10;
+            }
+
+            .image-wrapper {
+                width: 100%;
+                height: 300px;
+                position: relative;
+                overflow: hidden;
+                background: linear-gradient(135deg, #2563eb, #fbbf24);
+            }
+
+            .image-placeholder {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.6s ease;
+            }
+
+            .gallery-item:hover .image-placeholder {
+                transform: scale(1.15) rotate(2deg);
+            }
+
+            .overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(
+                    to top,
+                    rgba(30, 60, 114, 0.95),
+                    transparent
+                );
+                opacity: 0;
+                transition: opacity 0.4s ease;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                padding: 25px;
+            }
+
+            .gallery-item:hover .overlay {
+                opacity: 1;
+            }
+
+            .overlay-title {
+                color: white;
+                font-size: 1.4em;
+                font-weight: 700;
+                margin-bottom: 8px;
+                transform: translateY(20px);
+                transition: transform 0.4s ease 0.1s;
+            }
+
+            .gallery-item:hover .overlay-title {
+                transform: translateY(0);
+            }
+
+            .overlay-description {
+                color: #fbbf24;
+                font-size: 1em;
+                font-weight: 500;
+                transform: translateY(20px);
+                transition: transform 0.4s ease 0.2s;
+            }
+
+            .gallery-item:hover .overlay-description {
+                transform: translateY(0);
+            }
+
+            .image-number {
+                position: absolute;
+                top: 15px;
+                right: 15px;
+                background: rgba(251, 191, 36, 0.9);
+                color: #1e3c72;
+                width: 45px;
+                height: 45px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                font-size: 1.1em;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+                transition: all 0.3s ease;
+                z-index: 5;
+            }
+
+            .gallery-item:hover .image-number {
+                transform: scale(1.2) rotate(360deg);
+                background: white;
+            }
+
+            .zoom-icon {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(0);
+                width: 60px;
+                height: 60px;
+                background: rgba(255, 255, 255, 0.95);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: transform 0.3s ease;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+                z-index: 4;
+            }
+
+            .gallery-item:hover .zoom-icon {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            .zoom-icon::before {
+                content: "🔍";
+                font-size: 1.8em;
+            }
+
+            /* Shimmer effect on hover */
+            .gallery-item::before {
+                content: "";
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: linear-gradient(
+                    45deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.3),
+                    transparent
+                );
+                transform: rotate(45deg);
+                transition: all 0.6s ease;
+                opacity: 0;
+                z-index: 3;
+            }
+
+            .gallery-item:hover::before {
+                left: 100%;
+                opacity: 1;
+            }
+
+            @media (max-width: 768px) {
+                .page-wrapper {
+                    padding-top: 100px;
+                }
+
+                h1 {
+                    font-size: 2em;
+                }
+
+                .subtitle {
+                    font-size: 1.1em;
+                }
+
+                header {
+                    padding: 30px 20px;
+                }
+
+                .gallery-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .image-wrapper {
+                    height: 250px;
+                }
+            }
+
+            @media (min-width: 769px) and (max-width: 1024px) {
+                .gallery-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="page-wrapper">
+            <div class="container">
+                <header>
+                    <h1>Our Gallery</h1>
+                    <p class="subtitle">Capturing Moments of Excellence</p>
+                    <p class="description">
+                        Explore our vibrant gallery showcasing the journey of
+                        AspiraGlory students - from training sessions to
+                        placements, celebrations to achievements. Every image
+                        tells a story of dedication, growth, and success in the
+                        aviation industry.
+                    </p>
+                </header>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">1</div>
+
+                            <img
+                                src="{% static 'images/Training.jpeg' %}"
+                                alt="Training Session"
+                                class="image-placeholder"
+                            />
+                            <div class="overlay">
+                                <div class="overlay-title">
+                                    Professional Training
+                                </div>
+                                <div class="overlay-description">
+                                    Students during cabin crew training
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">2</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Graduation Day
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">
+                                    Celebration Time
+                                </div>
+                                <div class="overlay-description">
+                                    Proud graduates with certificates
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">3</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Airport Visit
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">
+                                    Industry Exposure
+                                </div>
+                                <div class="overlay-description">
+                                    Field visit to international airport
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">4</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Grooming Class
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">
+                                    Personality Development
+                                </div>
+                                <div class="overlay-description">
+                                    Professional grooming session
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">5</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Mock Interview
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">
+                                    Interview Preparation
+                                </div>
+                                <div class="overlay-description">
+                                    Students practicing for interviews
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">6</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Team Building
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">
+                                    Group Activities
+                                </div>
+                                <div class="overlay-description">
+                                    Team building exercises
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">7</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Safety Training
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">Safety First</div>
+                                <div class="overlay-description">
+                                    Aviation safety procedures class
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">8</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Placement Day
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">Success Stories</div>
+                                <div class="overlay-description">
+                                    Students receiving offer letters
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">9</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Guest Lecture
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">
+                                    Industry Experts
+                                </div>
+                                <div class="overlay-description">
+                                    Session with airline professionals
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">10</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                First Day at Work
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">Dream Achieved</div>
+                                <div class="overlay-description">
+                                    Alumni at their workplace
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">11</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Cultural Event
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">Fun & Learning</div>
+                                <div class="overlay-description">
+                                    Students at annual fest
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">12</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Practical Session
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">
+                                    Hands-On Training
+                                </div>
+                                <div class="overlay-description">
+                                    Aircraft equipment demonstration
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">13</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Workshop
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">
+                                    Skill Development
+                                </div>
+                                <div class="overlay-description">
+                                    Communication skills workshop
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">14</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Awards Ceremony
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">Recognition</div>
+                                <div class="overlay-description">
+                                    Top performers being honored
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">15</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Orientation Day
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">New Beginning</div>
+                                <div class="overlay-description">
+                                    Welcome session for new batch
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">16</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Farewell Party
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">
+                                    Memories Forever
+                                </div>
+                                <div class="overlay-description">
+                                    Emotional farewell moments
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">17</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Classroom
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">
+                                    Interactive Learning
+                                </div>
+                                <div class="overlay-description">
+                                    Modern training facility
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">18</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Success Meet
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">Alumni Reunion</div>
+                                <div class="overlay-description">
+                                    Placed students sharing experiences
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">19</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Group Photo
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">Class of 2024</div>
+                                <div class="overlay-description">
+                                    Complete batch together
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <div class="image-wrapper">
+                            <div class="image-number">20</div>
+                            <div class="zoom-icon"></div>
+                            <div
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    color: white;
+                                    font-size: 1.3em;
+                                    font-weight: 600;
+                                "
+                            >
+                                Achievement
+                            </div>
+                            <div class="overlay">
+                                <div class="overlay-title">100% Placement</div>
+                                <div class="overlay-description">
+                                    Celebrating record success rate
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
+{% endblock %}

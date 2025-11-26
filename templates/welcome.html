@@ -1,0 +1,1060 @@
+{% extends 'base.html' %} {% load static %} {% block title %}
+<title>Aspira Glory</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}" />
+
+<style>
+    /* Global Styles with Black, Blue, Yellow Theme */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #000000;
+        color: #ffffff;
+        overflow-x: hidden;
+    }
+
+    /* Animated Background Gradient */
+    .animated-bg {
+        background: linear-gradient(
+            135deg,
+            #000000 0%,
+            #1e3c72 25%,
+            #2563eb 50%,
+            #fbbf24 75%,
+            #000000 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+    }
+
+    @keyframes gradientShift {
+        0% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    /* Floating Particles Background */
+    .particles-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.3;
+    }
+
+    .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: #fbbf24;
+        border-radius: 50%;
+        animation: float 20s infinite;
+    }
+
+    @keyframes float {
+        0%,
+        100% {
+            transform: translateY(0) translateX(0);
+            opacity: 0;
+        }
+        10% {
+            opacity: 1;
+        }
+        90% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh) translateX(100px);
+            opacity: 0;
+        }
+    }
+
+    /* Service Cards - Black, Blue, Yellow */
+    .service-card {
+        background: linear-gradient(135deg, #1e3c72 0%, #2563eb 100%);
+        color: #ffffff;
+        border: 2px solid #fbbf24;
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(251, 191, 36, 0.3);
+        padding: 40px 30px;
+        text-align: center;
+        transition: all 0.4s ease;
+        cursor: pointer;
+        min-height: 280px;
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+
+    .service-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+            45deg,
+            transparent,
+            rgba(251, 191, 36, 0.3),
+            transparent
+        );
+        transform: rotate(45deg);
+        transition: all 0.6s ease;
+    }
+
+    .service-card:hover::before {
+        left: 100%;
+    }
+
+    .service-card.visible {
+        animation: cardSlideUp 0.8s ease forwards;
+    }
+
+    @keyframes cardSlideUp {
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .service-card:hover {
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        color: #000000;
+        border-color: #2563eb;
+        box-shadow: 0 15px 50px rgba(251, 191, 36, 0.6);
+        transform: translateY(-15px) scale(1.05) rotateY(5deg);
+    }
+
+    .service-card h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Counter Animation with Glow */
+    .counter {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #fbbf24;
+        margin-bottom: 10px;
+        text-shadow: 0 0 20px rgba(251, 191, 36, 0.8);
+        animation: glow 2s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+        0%,
+        100% {
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.8);
+        }
+        50% {
+            text-shadow: 0 0 40px rgba(251, 191, 36, 1);
+        }
+    }
+
+    .stat-card {
+        text-align: center;
+        padding: 30px;
+        background: rgba(30, 60, 114, 0.5);
+        border: 2px solid #fbbf24;
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        transform: scale(0.5) rotate(-10deg);
+        transition: all 0.6s ease;
+    }
+
+    .stat-card.visible {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+
+    .stat-card:hover {
+        background: rgba(251, 191, 36, 0.2);
+        transform: scale(1.1) translateY(-10px);
+        box-shadow: 0 10px 40px rgba(251, 191, 36, 0.5);
+    }
+
+    /* Fade in animations with slide */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 1s ease;
+    }
+
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Video Section with Overlay */
+    .video-section {
+        position: relative;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .video-bg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.4);
+    }
+
+    .video-overlay {
+        background: linear-gradient(
+            135deg,
+            rgba(0, 0, 0, 0.7),
+            rgba(30, 60, 114, 0.5),
+            rgba(251, 191, 36, 0.3)
+        );
+    }
+
+    .video-overlay h1 {
+        font-size: 4rem;
+        font-weight: 900;
+        text-shadow: 0 0 30px rgba(251, 191, 36, 0.8);
+        animation: titlePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes titlePulse {
+        0%,
+        100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+    }
+
+    .video-overlay p {
+        font-size: 1.8rem;
+        color: #fbbf24;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Scroll Indicator with Bounce */
+    .scroll-indicator {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: bounce 2s infinite;
+        cursor: pointer;
+        z-index: 10;
+        filter: drop-shadow(0 0 10px #fbbf24);
+    }
+
+    @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+            transform: translateX(-50%) translateY(0);
+        }
+        40% {
+            transform: translateX(-50%) translateY(-20px);
+        }
+        60% {
+            transform: translateX(-50%) translateY(-10px);
+        }
+    }
+
+    /* Stats Section with Dark Theme */
+    .stats-section {
+        background: linear-gradient(
+            135deg,
+            #000000 0%,
+            #1e3c72 50%,
+            #000000 100%
+        );
+        padding: 80px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stats-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 10px,
+            rgba(251, 191, 36, 0.05) 10px,
+            rgba(251, 191, 36, 0.05) 20px
+        );
+        pointer-events: none;
+    }
+
+    /* Quote Styling */
+    .stats-quote {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px;
+        background: rgba(30, 60, 114, 0.3);
+        border-radius: 20px;
+        backdrop-filter: blur(15px);
+        border: 2px solid #fbbf24;
+        box-shadow: 0 10px 40px rgba(251, 191, 36, 0.3);
+    }
+
+    .quote-icon {
+        font-size: 4rem;
+        color: #fbbf24;
+        display: block;
+        margin-bottom: 15px;
+        animation: rotate 3s linear infinite;
+    }
+
+    @keyframes rotate {
+        0% {
+            transform: rotate(0deg);
+        }
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .quote-text {
+        font-size: 1.2rem;
+        line-height: 2;
+        font-style: italic;
+        color: #ffffff;
+    }
+
+    /* Section Backgrounds */
+    section {
+        position: relative;
+        z-index: 2;
+    }
+
+    .about-background {
+        background: linear-gradient(135deg, #000000 0%, #1e3c72 100%);
+        position: relative;
+    }
+
+    .about-overlay {
+        background: rgba(0, 0, 0, 0.8);
+        padding: 80px 0;
+    }
+
+    .bg-light {
+        background: linear-gradient(
+            135deg,
+            #1e3c72 0%,
+            #000000 100%
+        ) !important;
+    }
+
+    /* Image hover effects */
+    .about-image {
+        transition: all 0.6s ease;
+        cursor: pointer;
+        border-radius: 15px;
+        border: 3px solid #fbbf24;
+        box-shadow: 0 10px 30px rgba(251, 191, 36, 0.3);
+    }
+
+    .about-image:hover {
+        transform: scale(1.08) rotate(2deg);
+        box-shadow: 0 20px 60px rgba(251, 191, 36, 0.6);
+        border-color: #2563eb;
+    }
+
+    /* Why Cards */
+    .why-card {
+        background: linear-gradient(
+            135deg,
+            rgba(30, 60, 114, 0.8),
+            rgba(37, 99, 235, 0.6)
+        );
+        border: 2px solid #fbbf24;
+        border-radius: 20px;
+        padding: 30px;
+        text-align: center;
+        transition: all 0.5s ease;
+        height: 100%;
+        backdrop-filter: blur(10px);
+    }
+
+    .why-card:hover {
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        color: #000000;
+        transform: translateY(-15px) scale(1.05);
+        box-shadow: 0 20px 50px rgba(251, 191, 36, 0.6);
+    }
+
+    .why-icon {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        animation: bounce 2s ease-in-out infinite;
+    }
+
+    /* Process Cards */
+    .process-card {
+        background: linear-gradient(135deg, #1e3c72, #2563eb);
+        border: 2px solid #fbbf24;
+        border-radius: 20px;
+        padding: 40px 30px;
+        text-align: center;
+        position: relative;
+        transition: all 0.5s ease;
+        min-height: 300px;
+        overflow: hidden;
+    }
+
+    .process-card::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+            45deg,
+            transparent,
+            rgba(251, 191, 36, 0.2),
+            transparent
+        );
+        transform: rotate(45deg);
+        transition: all 0.8s ease;
+    }
+
+    .process-card:hover::after {
+        right: 100%;
+    }
+
+    .process-card:hover {
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        color: #000000;
+        transform: translateY(-15px) scale(1.05) rotate(2deg);
+        box-shadow: 0 20px 60px rgba(251, 191, 36, 0.7);
+    }
+
+    .process-number {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
+        background: #fbbf24;
+        color: #000000;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: 900;
+        box-shadow: 0 5px 20px rgba(251, 191, 36, 0.5);
+        animation: spin 10s linear infinite;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .process-icon {
+        font-size: 4rem;
+        margin: 20px 0;
+        animation: bounce 2s ease-in-out infinite;
+    }
+
+    /* Client Logos Section */
+    .our-clients {
+        background: linear-gradient(
+            135deg,
+            #000000 0%,
+            #1e3c72 50%,
+            #000000 100%
+        );
+        overflow: hidden;
+    }
+
+    .client-logo {
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid #fbbf24;
+        backdrop-filter: blur(10px);
+    }
+
+    .client-logo:hover {
+        background: rgba(251, 191, 36, 0.2);
+        border-color: #2563eb;
+    }
+
+    /* Headings */
+    h2 {
+        color: #ffffff !important;
+        text-shadow:
+            0 0 20px rgba(251, 191, 36, 0.6),
+            2px 2px 8px rgba(0, 0, 0, 0.5);
+        font-weight: 700;
+    }
+
+    h3,
+    h4 {
+        color: #fbbf24;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Paragraphs */
+    p {
+        color: #ffffff;
+        line-height: 1.8;
+    }
+
+    .para-stretch {
+        text-align: justify;
+    }
+
+    /* Footer Override - Keep Original Styling */
+    footer {
+        background: #f8f9fa !important;
+        color: #333 !important;
+        border-top: 3px solid #0056b3;
+    }
+
+    footer p,
+    footer h3,
+    footer strong {
+        color: #333 !important;
+    }
+
+    footer a {
+        color: #0056b3 !important;
+        transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+        color: #003d82 !important;
+    }
+
+    footer i {
+        color: #0056b3 !important;
+        transition: all 0.3s ease;
+    }
+
+    footer i:hover {
+        color: #003d82 !important;
+        transform: scale(1.2);
+    }
+
+    /* Responsive */
+    @media (max-width: 767px) {
+        .video-overlay h1 {
+            font-size: 2.5rem;
+        }
+        .counter {
+            font-size: 2.5rem;
+        }
+        .service-card {
+            padding: 25px 15px;
+            min-height: 220px;
+        }
+    }
+</style>
+
+{% endblock %} {% block content %}
+
+<!-- Floating Particles Background -->
+<div class="particles-bg">
+    <div class="particle" style="left: 10%; animation-delay: 0s"></div>
+    <div class="particle" style="left: 20%; animation-delay: 2s"></div>
+    <div class="particle" style="left: 30%; animation-delay: 4s"></div>
+    <div class="particle" style="left: 40%; animation-delay: 1s"></div>
+    <div class="particle" style="left: 50%; animation-delay: 3s"></div>
+    <div class="particle" style="left: 60%; animation-delay: 5s"></div>
+    <div class="particle" style="left: 70%; animation-delay: 2.5s"></div>
+    <div class="particle" style="left: 80%; animation-delay: 4.5s"></div>
+    <div class="particle" style="left: 90%; animation-delay: 1.5s"></div>
+</div>
+
+<!-- Video Section with Headers -->
+<section id="video" class="video-section position-relative">
+    <div class="container-fluid p-0">
+        <video width="100%" height="auto" autoplay muted loop class="video-bg">
+            <source src="{% static 'myapp/videos/hero.mp4' %}" />
+            Your browser does not support the video tag.
+        </video>
+
+        <div
+            class="video-overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-center text-white text-center"
+        >
+            <h1 class="display-4 fw-bold">Welcome to Aspira Glory</h1>
+            <p class="lead">A COMMIT TO GROWTH</p>
+        </div>
+
+        <div
+            class="scroll-indicator text-white"
+            onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})"
+        >
+            <svg
+                width="50"
+                height="50"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+            >
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="stats-quote text-center fade-in">
+                    <i class="quote-icon">"</i>
+                    <p class="quote-text">
+                        AspiraGlory recruitment procedure ensures a fair and
+                        structured hiring process that places talented and
+                        skilled candidates in aviation roles across India. Our
+                        focus is to match candidates with the right
+                        opportunities, helping them build successful careers in
+                        the aviation industry while also meeting the staffing
+                        needs of our clients.
+                        <i class="quote-icon">"</i>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3 col-6">
+                <div class="stat-card" data-target="500">
+                    <div class="counter" data-count="500">0</div>
+                    <p>Successful Placements</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card" data-target="50">
+                    <div class="counter" data-count="50">0</div>
+                    <p>Partner Airlines</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card" data-target="15">
+                    <div class="counter" data-count="15">0</div>
+                    <p>States Served</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card" data-target="98">
+                    <div class="counter" data-count="98">0</div>
+                    <p>Client Satisfaction %</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+
+<!-- About Section - UPDATED CODE -->
+<section id="about" class="about py-5">
+    <div class="about-background">
+        <div class="about-overlay">
+            <div class="container" style="margin-top: 20px">
+                <h2 class="text-center mb-4 fade-in">About Us</h2>
+                <div class="row">
+                    <div class="col-md-6 fade-in">
+                        <p class="para-stretch">
+                            Aspiraglory is a distinguished aviation recruitment
+                            and training organization committed to developing
+                            industry-ready talent for India's rapidly growing
+                            aviation sector. With a strong focus on operational
+                            excellence, regulatory compliance, and workforce
+                            development, we provide comprehensive hiring and
+                            training solutions to airports, airlines, cargo
+                            services, and ground handling companies.
+                        </p>
+                        <p class="para-stretch">
+                            Our services include structured candidate
+                            assessment, specialized aviation training programs,
+                            skill enhancement modules, and end-to-end placement
+                            support. Each training curriculum is delivered by
+                            qualified industry experts and is designed to align
+                            with global aviation standards, ensuring that every
+                            candidate is equipped with the technical knowledge,
+                            professional etiquette, and operational competency
+                            required in real-time airport environments.
+                        </p>
+                    </div>
+                    <div class="col-md-6 fade-in">
+                        <!-- UPDATED IMAGE WRAPPER -->
+                        <div class="about-image-wrapper" id="aboutImageWrapper">
+                            <img
+                                src="{% static 'images/about.jpg' %}"
+                                alt="About Us - AspiraGlory Aviation Training"
+                                class="about-image"
+                                id="aboutImage"
+                                onerror="handleImageError(this)"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ADD THIS CSS TO YOUR STYLE SECTION -->
+<style>
+    /* UPDATED IMAGE STYLES - Replace your .about-image styles with these */
+    .about-image-wrapper {
+        position: relative;
+        overflow: hidden;
+        border-radius: 15px;
+        border: 3px solid #fbbf24;
+        box-shadow: 0 10px 30px rgba(251, 191, 36, 0.3);
+        transition: all 0.6s ease;
+        cursor: pointer;
+        background: rgba(30, 60, 114, 0.3);
+        min-height: 350px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .about-image-wrapper::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+            45deg,
+            transparent,
+            rgba(251, 191, 36, 0.3),
+            transparent
+        );
+        transform: rotate(45deg);
+        transition: all 0.8s ease;
+        opacity: 0;
+    }
+
+    .about-image-wrapper:hover::before {
+        left: 100%;
+        opacity: 1;
+    }
+
+    .about-image {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 0.6s ease;
+    }
+
+    /* Image error fallback */
+    .about-image-wrapper.img-error::after {
+        content: "✈️ AspiraGlory Aviation";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #fbbf24;
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .about-image-wrapper:hover {
+        transform: scale(1.08) rotate(2deg);
+        box-shadow: 0 20px 60px rgba(251, 191, 36, 0.6);
+        border-color: #2563eb;
+    }
+
+    .about-image-wrapper:hover .about-image {
+        transform: scale(1.1);
+    }
+</style>
+
+<!-- ADD THIS JAVASCRIPT AT THE END OF YOUR TEMPLATE -->
+<script>
+    // Handle image loading error
+    function handleImageError(img) {
+        console.error("Image failed to load:", img.src);
+        const wrapper = document.getElementById("aboutImageWrapper");
+        if (wrapper) {
+            wrapper.classList.add("img-error");
+            img.style.display = "none";
+        }
+    }
+
+    // Debug: Check if image loads
+    document.addEventListener("DOMContentLoaded", () => {
+        const aboutImg = document.getElementById("aboutImage");
+        if (aboutImg) {
+            aboutImg.addEventListener("load", function () {
+                console.log("✅ Image loaded successfully!");
+            });
+            aboutImg.addEventListener("error", function () {
+                console.error("❌ Image failed to load from:", this.src);
+            });
+        }
+    });
+</script>
+
+<!-- Why Aspiraglory Section -->
+<section id="why-aspiraglory" class="why-aspiraglory py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5 fade-in">Why Choose Aspiraglory</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4 fade-in">
+                <div class="why-card">
+                    <div class="why-icon">🎯</div>
+                    <h4>Industry Expertise</h4>
+                    <p>
+                        Deep understanding of aviation sector requirements with
+                        years of specialized recruitment experience.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 fade-in">
+                <div class="why-card">
+                    <div class="why-icon">✅</div>
+                    <h4>Proven Track Record</h4>
+                    <p>
+                        Successfully placed over 500+ candidates across 15+
+                        states with 98% client satisfaction rate.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 fade-in">
+                <div class="why-card">
+                    <div class="why-icon">🎓</div>
+                    <h4>Comprehensive Training</h4>
+                    <p>
+                        Industry-aligned training programs delivered by
+                        qualified experts.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 fade-in">
+                <div class="why-card">
+                    <div class="why-icon">🤝</div>
+                    <h4>Strong Partnerships</h4>
+                    <p>
+                        Established relationships with 50+ partner airlines and
+                        leading aviation companies.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 fade-in">
+                <div class="why-card">
+                    <div class="why-icon">⚖️</div>
+                    <h4>Ethical Practices</h4>
+                    <p>
+                        Transparent recruitment processes with strict adherence
+                        to regulatory compliance.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 fade-in">
+                <div class="why-card">
+                    <div class="why-icon">💼</div>
+                    <h4>End-to-End Support</h4>
+                    <p>
+                        Complete assistance from initial assessment through
+                        placement and beyond.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="services bg-light py-5 animated-bg">
+    <div class="container">
+        <h2 class="text-center mb-4 fade-in">Our Services</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="service-card" style="animation-delay: 0.1s">
+                    <h3>Consulting</h3>
+                    <p>
+                        Aspiraglory provides focused aviation consulting
+                        services that help airports, airlines, and
+                        ground-handling companies plan their workforce needs
+                        effectively.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card" style="animation-delay: 0.2s">
+                    <h3>Recruitment</h3>
+                    <p>
+                        Our recruitment division delivers reliable aviation
+                        manpower through a transparent and structured selection
+                        process.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card" style="animation-delay: 0.3s">
+                    <h3>Training & Support</h3>
+                    <p>
+                        Aspiraglory offers industry-aligned training programs
+                        that prepare candidates for real airport environments.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Process Section -->
+<section id="our-process" class="our-process py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5 fade-in">Our Process</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4 fade-in">
+                <div class="process-card">
+                    <div class="process-number">1</div>
+                    <div class="process-icon">🤝</div>
+                    <h3>Connecting With Us</h3>
+                    <p>
+                        Reach out to our team and begin your journey with
+                        AspiraGlory
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 fade-in">
+                <div class="process-card">
+                    <div class="process-number">2</div>
+                    <div class="process-icon">📋</div>
+                    <h3>Shortlisting Candidate</h3>
+                    <p>
+                        We carefully review and select the most qualified
+                        candidates
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 fade-in">
+                <div class="process-card">
+                    <div class="process-number">3</div>
+                    <div class="process-icon">🏥</div>
+                    <h3>BMI & Medical</h3>
+                    <p>
+                        Complete health assessments and medical clearance
+                        process
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 fade-in">
+                <div class="process-card">
+                    <div class="process-number">4</div>
+                    <div class="process-icon">🎓</div>
+                    <h3>Training</h3>
+                    <p>
+                        Comprehensive training to prepare you for aviation roles
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 fade-in">
+                <div class="process-card">
+                    <div class="process-number">5</div>
+                    <div class="process-icon">✈️</div>
+                    <h3>Placement</h3>
+                    <p>Successfully placed in your dream aviation career</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Intersection Observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+        });
+    }, observerOptions);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const fadeElements = document.querySelectorAll(".fade-in");
+        fadeElements.forEach((el) => observer.observe(el));
+
+        const serviceCards = document.querySelectorAll(".service-card");
+        serviceCards.forEach((card) => observer.observe(card));
+
+        const statCards = document.querySelectorAll(".stat-card");
+        statCards.forEach((card) => observer.observe(card));
+    });
+
+    // Counter animation
+    function animateCounter(element, target) {
+        let current = 0;
+        const increment = target / 100;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                element.textContent = target + (target === 98 ? "%" : "+");
+                clearInterval(timer);
+            } else {
+                element.textContent = Math.floor(current);
+            }
+        }, 20);
+    }
+
+    const statObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (
+                    entry.isIntersecting &&
+                    !entry.target.classList.contains("counted")
+                ) {
+                    entry.target.classList.add("visible", "counted");
+                    const counter = entry.target.querySelector(".counter");
+                    const target = parseInt(counter.getAttribute("data-count"));
+                    animateCounter(counter, target);
+                }
+            });
+        },
+        { threshold: 0.5 },
+    );
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const statCards = document.querySelectorAll(".stat-card");
+        statCards.forEach((card) => statObserver.observe(card));
+    });
+</script>
+
+{% endblock %}

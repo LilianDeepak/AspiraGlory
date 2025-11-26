@@ -1,0 +1,715 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>AspiraGlory - Training & Process</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(
+                    135deg,
+                    #1e3c72 0%,
+                    #2563eb 50%,
+                    #fbbf24 100%
+                );
+                min-height: 100vh;
+            }
+
+            /* Add padding to prevent content from hiding under fixed navbar */
+            .page-wrapper {
+                padding-top: 140px; /* Space for the fixed navbar */
+                padding-bottom: 40px;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            header {
+                text-align: center;
+                margin-bottom: 60px;
+                background: rgba(255, 255, 255, 0.95);
+                padding: 50px 40px;
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                backdrop-filter: blur(10px);
+            }
+
+            h1 {
+                color: #1e3c72;
+                font-size: 3em;
+                margin-bottom: 15px;
+                font-weight: 700;
+            }
+
+            .subtitle {
+                color: #fbbf24;
+                font-size: 1.4em;
+                font-weight: 600;
+                margin-bottom: 15px;
+            }
+
+            .description {
+                color: #475569;
+                font-size: 1.1em;
+                line-height: 1.8;
+                max-width: 900px;
+                margin: 0 auto;
+            }
+
+            .process-timeline {
+                position: relative;
+                margin-top: 60px;
+            }
+
+            .timeline-line {
+                position: absolute;
+                left: 50%;
+                top: 0;
+                bottom: 0;
+                width: 4px;
+                background: linear-gradient(to bottom, #2563eb, #fbbf24);
+                transform: translateX(-50%);
+                z-index: 1;
+            }
+
+            .process-step {
+                position: relative;
+                margin-bottom: 80px;
+                display: flex;
+                align-items: center;
+                gap: 24px; /* space between holder and image */
+                z-index: 2;
+            }
+
+            .process-step:nth-child(even) {
+                flex-direction: row-reverse;
+            }
+
+            .step-content {
+                width: 45%;
+                background: white;
+                padding: 35px;
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+                transition: all 0.4s ease;
+                position: relative;
+            }
+
+            .step-image {
+                width: 100%;
+                height: 220px;
+                border-radius: 15px;
+                object-fit: cover;
+                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+                margin-bottom: 18px;
+                border: 2px solid #e2e8f0;
+            }
+
+            .step-media {
+                width: 45%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .step-content:hover {
+                transform: translateY(-10px) scale(1.02);
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            }
+
+            .step-content::before {
+                content: "";
+                position: absolute;
+                top: 50%;
+                width: 40px;
+                height: 4px;
+                background: linear-gradient(to right, #2563eb, #fbbf24);
+                transform: translateY(-50%);
+            }
+
+            .process-step:nth-child(odd) .step-content::before {
+                right: -40px;
+            }
+
+            .process-step:nth-child(even) .step-content::before {
+                left: -40px;
+            }
+
+            .step-number {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 80px;
+                height: 80px;
+                background: linear-gradient(135deg, #2563eb, #1e3c72);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 1.8em;
+                font-weight: 700;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+                border: 5px solid white;
+                transition: all 0.4s ease;
+                z-index: 3;
+            }
+
+            .process-step:hover .step-number {
+                transform: translateX(-50%) scale(1.15) rotate(360deg);
+                background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            }
+
+            .step-title {
+                color: #1e3c72;
+                font-size: 1.8em;
+                font-weight: 700;
+                margin-bottom: 15px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .step-icon {
+                font-size: 1.3em;
+            }
+
+            .step-description {
+                color: #475569;
+                font-size: 1.05em;
+                line-height: 1.8;
+                margin-bottom: 15px;
+            }
+
+            .step-highlights {
+                background: linear-gradient(
+                    135deg,
+                    rgba(37, 99, 235, 0.1),
+                    rgba(251, 191, 36, 0.1)
+                );
+                padding: 15px;
+                border-radius: 10px;
+                border-left: 4px solid #fbbf24;
+                margin-top: 15px;
+            }
+
+            .step-highlights ul {
+                list-style: none;
+                padding: 0;
+            }
+
+            .step-highlights li {
+                color: #334155;
+                padding: 8px 0;
+                padding-left: 25px;
+                position: relative;
+                font-size: 0.95em;
+            }
+
+            .step-highlights li::before {
+                content: "✓";
+                position: absolute;
+                left: 0;
+                color: #2563eb;
+                font-weight: 700;
+                font-size: 1.2em;
+            }
+
+            .cta-section {
+                text-align: center;
+                margin-top: 80px;
+                background: rgba(255, 255, 255, 0.95);
+                padding: 50px;
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            }
+
+            .cta-title {
+                color: #1e3c72;
+                font-size: 2.2em;
+                font-weight: 700;
+                margin-bottom: 20px;
+            }
+
+            .cta-text {
+                color: #475569;
+                font-size: 1.1em;
+                margin-bottom: 30px;
+                line-height: 1.6;
+            }
+
+            .cta-button {
+                display: inline-block;
+                background: linear-gradient(135deg, #2563eb, #1e3c72);
+                color: white;
+                padding: 18px 50px;
+                border-radius: 50px;
+                font-size: 1.2em;
+                font-weight: 600;
+                text-decoration: none;
+                box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+                transition: all 0.3s ease;
+            }
+
+            .cta-button:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 35px rgba(37, 99, 235, 0.5);
+                background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            }
+
+            @media (max-width: 768px) {
+                .page-wrapper {
+                    padding-top: 100px; /* Less padding on mobile */
+                }
+
+                h1 {
+                    font-size: 2em;
+                }
+
+                .subtitle {
+                    font-size: 1.1em;
+                }
+
+                header {
+                    padding: 30px 20px;
+                }
+
+                .timeline-line {
+                    left: 30px;
+                }
+
+                .process-step,
+                .process-step:nth-child(even) {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    padding-left: 80px;
+                }
+
+                .step-content {
+                    width: 100%;
+                    margin-left: 0;
+                }
+
+                .step-media {
+                    width: 100%;
+                }
+
+                .step-image {
+                    height: 180px;
+                }
+
+                .step-number {
+                    left: 30px;
+                    width: 60px;
+                    height: 60px;
+                    font-size: 1.4em;
+                }
+
+                .process-step:hover .step-number {
+                    transform: translateX(0) scale(1.1) rotate(360deg);
+                }
+
+                .step-content::before {
+                    display: none;
+                }
+
+                .step-title {
+                    font-size: 1.4em;
+                }
+
+                .cta-section {
+                    padding: 30px 20px;
+                }
+
+                .cta-title {
+                    font-size: 1.6em;
+                }
+
+                .cta-button {
+                    padding: 15px 35px;
+                    font-size: 1em;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="page-wrapper">
+            <div class="container">
+                <header>
+                    <h1>Training & Placement Process</h1>
+                    <p class="subtitle">Your Journey to Aviation Excellence</p>
+                    <p class="description">
+                        At AspiraGlory, we follow a comprehensive and systematic
+                        approach to ensure every student is fully prepared for a
+                        successful career in aviation. Our structured process
+                        combines professional training, industry standards
+                        compliance, and dedicated placement support to transform
+                        your aviation dreams into reality.
+                    </p>
+                </header>
+
+                <div class="process-timeline">
+                    <div class="timeline-line"></div>
+
+                    <!-- Step 1 -->
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3 class="step-title">
+                                <span class="step-icon">📋</span>
+                                Registration & Orientation
+                            </h3>
+                            <p class="step-description">
+                                Begin your aviation journey with a comprehensive
+                                orientation session. We guide you through the
+                                entire program structure, industry requirements,
+                                and career opportunities available in the
+                                aviation sector.
+                            </p>
+                            <div class="step-highlights">
+                                <ul>
+                                    <li>
+                                        Complete registration process with
+                                        documentation
+                                    </li>
+                                    <li>
+                                        Detailed program briefing and career
+                                        counseling
+                                    </li>
+                                    <li>
+                                        Introduction to faculty and facilities
+                                    </li>
+                                    <li>
+                                        Course material and schedule
+                                        distribution
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step-media">
+                            <img
+                                class="step-image"
+                                src="{% static 'images/Registration.png' %}"
+                                alt="Student completing registration paperwork during orientation"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3 class="step-title">
+                                <span class="step-icon">🏥</span>
+                                BMI & Medical Check
+                            </h3>
+                            <p class="step-description">
+                                Aviation industry requires specific health and
+                                fitness standards. We conduct thorough BMI
+                                assessments and medical screenings to ensure you
+                                meet all industry requirements for your chosen
+                                career path.
+                            </p>
+                            <div class="step-highlights">
+                                <ul>
+                                    <li>Body Mass Index (BMI) evaluation</li>
+                                    <li>
+                                        Comprehensive medical fitness assessment
+                                    </li>
+                                    <li>Vision and hearing tests</li>
+                                    <li>
+                                        Health certificate for aviation
+                                        eligibility
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step-media">
+                            <img
+                                class="step-image"
+                                src="{% static 'images/Medical.png' %}"
+                                alt="BMI and medical screening for aviation fitness"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3 class="step-title">
+                                <span class="step-icon">🎓</span>
+                                Professional Training
+                            </h3>
+                            <p class="step-description">
+                                Engage in intensive, industry-aligned training
+                                programs covering all aspects of aviation
+                                operations. Our expert trainers provide hands-on
+                                experience with real-world scenarios and latest
+                                industry practices.
+                            </p>
+                            <div class="step-highlights">
+                                <ul>
+                                    <li>
+                                        Aviation theory and practical sessions
+                                    </li>
+                                    <li>
+                                        Customer service and communication
+                                        skills
+                                    </li>
+                                    <li>Safety and emergency procedures</li>
+                                    <li>
+                                        Professional grooming and personality
+                                        development
+                                    </li>
+                                    <li>
+                                        Mock drills and simulation exercises
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step-media">
+                            <img
+                                class="step-image"
+                                src="{% static 'Medical.png' %}"
+                                alt="Professional training session in classroom and simulations"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3 class="step-title">
+                                <span class="step-icon">📝</span>
+                                Assessment & PAQ
+                            </h3>
+                            <p class="step-description">
+                                Demonstrate your skills through comprehensive
+                                assessments. The Placement Assessment Quota
+                                (PAQ) evaluates your readiness for industry
+                                placement and determines your eligibility for
+                                interviews with our partner organizations.
+                            </p>
+                            <div class="step-highlights">
+                                <ul>
+                                    <li>
+                                        Written examination on aviation
+                                        knowledge
+                                    </li>
+                                    <li>Practical skill evaluation</li>
+                                    <li>Personality and aptitude testing</li>
+                                    <li>
+                                        Placement Assessment Quota (PAQ) scoring
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step-media">
+                            <img
+                                class="step-image"
+                                src="https://images.unsplash.com/photo-1518081461905-4b6ad6b8ab75?auto=format&fit=crop&w=1200&q=60"
+                                alt="Written assessment and PAQ evaluation"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3 class="step-title">
+                                <span class="step-icon">🤝</span>
+                                Interview with Airport Partners
+                            </h3>
+                            <p class="step-description">
+                                Meet directly with hiring managers from leading
+                                airports, airlines, and aviation service
+                                providers. We facilitate interviews with our
+                                trusted industry partners who are actively
+                                seeking qualified candidates.
+                            </p>
+                            <div class="step-highlights">
+                                <ul>
+                                    <li>
+                                        Pre-interview preparation and mock
+                                        sessions
+                                    </li>
+                                    <li>
+                                        Direct interviews with airport and
+                                        airline partners
+                                    </li>
+                                    <li>Group discussions and HR rounds</li>
+                                    <li>Professional presentation guidance</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step-media">
+                            <img
+                                class="step-image"
+                                src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1200&q=60"
+                                alt="Interview with airport and airline partners"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Step 6 -->
+                    <div class="process-step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <h3 class="step-title">
+                                <span class="step-icon">📄</span>
+                                Document Verification & Offer Letter
+                            </h3>
+                            <p class="step-description">
+                                Once selected, complete the verification process
+                                with all necessary documentation. Receive your
+                                official offer letter marking the beginning of
+                                your professional aviation career.
+                            </p>
+                            <div class="step-highlights">
+                                <ul>
+                                    <li>
+                                        Educational certificate verification
+                                    </li>
+                                    <li>
+                                        Identity and address proof validation
+                                    </li>
+                                    <li>
+                                        Police verification and background check
+                                    </li>
+                                    <li>Official offer letter issuance</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step-media">
+                            <img
+                                class="step-image"
+                                src="https://images.unsplash.com/photo-1589987602829-641b41c04a7d?auto=format&fit=crop&w=1200&q=60"
+                                alt="Document verification and offer letter issuance"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Step 7 -->
+                    <div class="process-step">
+                        <div class="step-number">7</div>
+                        <div class="step-content">
+                            <h3 class="step-title">
+                                <span class="step-icon">🎫</span>
+                                Airport Pass & ID Card
+                            </h3>
+                            <p class="step-description">
+                                Obtain your official airport entry pass and
+                                employee identification card. These credentials
+                                grant you authorized access to restricted
+                                airport areas and establish your professional
+                                identity in the aviation industry.
+                            </p>
+                            <div class="step-highlights">
+                                <ul>
+                                    <li>
+                                        Airport Entry Permit (AEP) application
+                                    </li>
+                                    <li>
+                                        Biometric registration and photography
+                                    </li>
+                                    <li>Security clearance processing</li>
+                                    <li>Official employee ID card issuance</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step-media">
+                            <img
+                                class="step-image"
+                                src="https://images.unsplash.com/photo-1536621421366-56b6bf3f0e1b?auto=format&fit=crop&w=1200&q=60"
+                                alt="Airport pass and employee ID card"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Step 8 -->
+                    <div class="process-step">
+                        <div class="step-number">8</div>
+                        <div class="step-content">
+                            <h3 class="step-title">
+                                <span class="step-icon">🎉</span>
+                                Joining & Onboarding
+                            </h3>
+                            <p class="step-description">
+                                Welcome to your new career! Join your designated
+                                airport or airline partner, complete onboarding
+                                formalities, and begin your professional journey
+                                in the aviation industry with confidence and
+                                pride.
+                            </p>
+                            <div class="step-highlights">
+                                <ul>
+                                    <li>Official joining date confirmation</li>
+                                    <li>
+                                        Organizational onboarding and induction
+                                    </li>
+                                    <li>Uniform and equipment allocation</li>
+                                    <li>Work schedule and shift assignment</li>
+                                    <li>
+                                        Continuous support from AspiraGlory team
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step-media">
+                            <img
+                                class="step-image"
+                                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=60"
+                                alt="Joining and onboarding at the workplace"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <h2 class="cta-title">
+                        Ready to Start Your Aviation Journey?
+                    </h2>
+                    <p class="cta-text">
+                        Join hundreds of successful students who have
+                        transformed their dreams into reality through
+                        AspiraGlory's comprehensive training and placement
+                        program. Your aviation career is just one step away!
+                    </p>
+                    <a href="#" class="cta-button">Enroll Now</a>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
+{% endblock %}

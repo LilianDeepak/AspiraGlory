@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+<title>About Us</title>
+{% endblock %}
+{% block content %}
+<body>
+<div class="container">
+    <div id="pdf-viewer"  style="width: 80%; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px;"></div>
+</div>
+    <script>
+        // Path to your PDF
+        const url = "{% static 'pdfs/AspiraGloryBusinessAviation-compresed.pdf' %}";
+
+        // Initialize the PDF.js library
+        pdfjsLib.getDocument(url).promise.then(function (pdf) {
+            // Render all pages of the PDF
+            const pdfViewer = document.getElementById('pdf-viewer');
+            const scale = 1.5; // Set the scale factor (adjust to your preference)
+
+            for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                pdf.getPage(pageNum).then(function (page) {
+                    const viewport = page.getViewport({ scale: scale });
+                    const canvas = document.createElement('canvas');
+                    const context = canvas.getContext('2d');
+
+                    // Set the canvas size based on the page's viewport
+                    canvas.height = viewport.height;
+                    canvas.width = viewport.width;
+
+                    // Center align each canvas by styling
+                    canvas.style.margin = "20px auto";
+
+                    pdfViewer.appendChild(canvas);
+
+                    const renderContext = {
+                        canvasContext: context,
+                        viewport: viewport,
+                    };
+
+                    // Render the page onto the canvas
+                    page.render(renderContext);
+                });
+            }
+        });
+    </script>
+</body>
+{% endblock %}

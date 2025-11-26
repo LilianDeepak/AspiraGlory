@@ -1,0 +1,83 @@
+/* Custom site styles */
+
+/* Make the about image a small oval */
+.about-image {
+    width: 220px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50% / 40%; /* oval shape */
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Slightly smaller on narrow screens */
+@media (max-width: 576px) {
+    .about-image {
+        width: 160px;
+        height: 100px;
+    }
+}
+
+/* Small oval header/nav */
+nav {
+    width: 480px;
+    max-width: 96%;
+    margin: 12px auto;
+    padding: 8px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50% / 40%;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+nav .logo img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+nav .menu {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+/* Keep header compact on small screens */
+@media (max-width: 576px) {
+    nav {
+        width: 320px;
+        padding: 6px 12px;
+    }
+
+    /* Service Card Styles */
+    .service-card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition:
+            transform 0.3s ease-in-out,
+            box-shadow 0.3s ease-in-out;
+        margin-bottom: 20px;
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    }
+    nav .logo img {
+        width: 44px;
+        height: 44px;
+    }
+    nav .menu {
+        gap: 6px;
+        font-size: 0.85rem;
+    }
+}

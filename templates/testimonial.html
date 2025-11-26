@@ -1,0 +1,406 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>AspiraGlory - Student Testimonials</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(
+                    135deg,
+                    #1e3c72 0%,
+                    #2563eb 50%,
+                    #fbbf24 100%
+                );
+                min-height: 100vh;
+            }
+
+            /* Add padding to prevent content from hiding under fixed navbar */
+            .page-wrapper {
+                padding-top: 140px;
+                padding-bottom: 40px;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            header {
+                text-align: center;
+                margin-bottom: 60px;
+                background: rgba(255, 255, 255, 0.95);
+                padding: 40px;
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            }
+
+            h1 {
+                color: #1e3c72;
+                font-size: 2.5em;
+                margin-bottom: 20px;
+            }
+
+            .intro-text {
+                color: #334155;
+                font-size: 1.1em;
+                line-height: 1.8;
+                margin-bottom: 15px;
+            }
+
+            .tagline {
+                color: #fbbf24;
+                font-size: 1.2em;
+                font-weight: 600;
+                font-style: italic;
+                margin-top: 20px;
+            }
+
+            .testimonials-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 30px;
+                margin-top: 40px;
+            }
+
+            .testimonial-card {
+                background: white;
+                border-radius: 15px;
+                overflow: hidden;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+                transition:
+                    transform 0.3s ease,
+                    box-shadow 0.3s ease;
+            }
+
+            .testimonial-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            }
+
+            .image-container {
+                width: 100%;
+                height: 250px;
+                background: linear-gradient(135deg, #2563eb, #fbbf24);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 1.2em;
+                font-weight: 600;
+            }
+
+            .image-placeholder {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .card-content {
+                padding: 20px;
+            }
+
+            .student-name {
+                color: #1e3c72;
+                font-size: 1.3em;
+                font-weight: 700;
+                margin-bottom: 8px;
+            }
+
+            .student-role {
+                color: #fbbf24;
+                font-size: 0.95em;
+                font-weight: 600;
+                margin-bottom: 15px;
+            }
+
+            .testimonial-text {
+                color: #475569;
+                line-height: 1.6;
+                font-size: 0.95em;
+            }
+
+            @media (max-width: 768px) {
+                .page-wrapper {
+                    padding-top: 100px;
+                }
+
+                h1 {
+                    font-size: 2em;
+                }
+
+                .intro-text {
+                    font-size: 1em;
+                }
+
+                header {
+                    padding: 30px 20px;
+                }
+
+                .testimonials-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="page-wrapper">
+            <div class="container">
+                <header>
+                    <h1>Student Success Stories</h1>
+                    <p class="intro-text">
+                        At AspiraGlory, our students are at the heart of
+                        everything we do. Their success reflects our commitment
+                        to quality training, transparent guidance, and sincere
+                        placement support. Here are some of the inspiring
+                        experiences shared by our students who are now working
+                        across airports, airlines, hospitality, and aviation
+                        service partners.
+                    </p>
+                    <p class="tagline">
+                        Real stories from students who trained with AspiraGlory
+                        and achieved their aviation dreams.
+                    </p>
+                </header>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="image-container">
+                            <img
+                                src="{% static 'images/abdul.jpeg' %}"
+                                alt="ABDUL REHAMAN"
+                                class="image-placeholder"
+                            />
+                        </div>
+                        <div class="card-content">
+                            <h3 class="student-name">ABDUL REHAMAN</h3>
+                            <p class="student-role">
+                                AIRPORT OPERATIONS - BANGLORE AIRPORT
+                            </p>
+                            <p class="testimonial-text">
+                                "I would like to sincerely thank AspiraGlory for
+                                their outstanding placement service. Their
+                                support, guidance, and professionalism
+                                throughout the process were truly commendable."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="image-container">
+                            <img
+                                src="{% static 'images/abhiram.jpeg' %}"
+                                alt="ABHIRAM M.A."
+                                class="image-placeholder"
+                            />
+                        </div>
+                        <div class="card-content">
+                            <h3 class="student-name">ABHIRAM M.A.</h3>
+                            <p class="student-role">
+                                AIRPORT OPERATIONS - BANGLORE AIRPORT
+                            </p>
+                            <p class="testimonial-text">
+                                "Aspiraglory has been extremely supportive
+                                throughout my entire placement journey. From day
+                                one, they explained every step clearly training,
+                                verfication, documentation, and interview
+                                preparation. Because of their guidance, I was
+                                able to secure a stable job at the airport. I'm
+                                genuinely thankful to the entire team."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="image-container">
+                            <img
+                                src="{% static 'images/shivani.jpeg' %}"
+                                alt="SHIVANI PASERIYA<"
+                                class="image-placeholder"
+                            />
+                        </div>
+                        <div class="card-content">
+                            <h3 class="student-name">SHIVANI PASERIYA</h3>
+                            <p class="student-role">
+                                AIRPORT OPERATIONS - AHMEDABAD AIRPORT
+                            </p>
+                            <p class="testimonial-text">
+                                "My entire journey with AspiraGlory was smooth
+                                and well-guided. The team supported me from
+                                training to documentation and finally helped me
+                                secure a job at the airport. I truly appreciate
+                                their professionalism and continuous
+                                assistance."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="image-container">
+                            <img
+                                src="{% static 'images/stebin.jpeg' %}"
+                                alt="STEBIN SHIJU K J<"
+                                class="image-placeholder"
+                            />
+                        </div>
+                        <div class="card-content">
+                            <h3 class="student-name">STEBIN SHIJU K J</h3>
+                            <p class="student-role">
+                                AIRPORT RETAIL STAFF-BANGALORE AIRPORT
+                            </p>
+                            <p class="testimonial-text">
+                                "I truly appreciate the dedication shown by
+                                AspiraGlory. They gave perfect guidance from day
+                                one and made sure my placement was completed
+                                smoothly. The communication was clear, and the
+                                team always responded quickly to my queries. A
+                                great experience.""
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="image-container">
+                            <img
+                                src="{% static 'images/mubarak.jpeg' %}"
+                                alt="MUBARAK ALI DAR"
+                                class="image-placeholder"
+                            />
+                        </div>
+                        <div class="card-content">
+                            <h3 class="student-name">MUBARAK ALI DAR</h3>
+                            <p class="student-role">
+                                AIRPORT RETAIL STAFF-BANGALORE AIRPORT
+                            </p>
+                            <p class="testimonial-text">
+                                "My experience with Aspiraglory was very smooth
+                                and well-organized. The trainers were
+                                knowledgeable and helped me understand the
+                                aviation process in detail. The placement team
+                                constantly followed up, ensured all my documents
+                                were perfect, and guided me until I received my
+                                joining date. Truly a reliable consultancy."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="image-container">
+                            <img
+                                src="{% static 'images/dhanush.jpeg' %}"
+                                alt="Dhanush Lingam G "
+                                class="image-placeholder"
+                            />
+                        </div>
+                        <div class="card-content">
+                            <h3 class="student-name">Dhanush Lingam G</h3>
+                            <p class="student-role">
+                                AIRPORT RETAIL STAFF-BANGALORE AIRPORT
+                            </p>
+                            <p class="testimonial-text">
+                                "I had a positive experience with AspiraGlory.
+                                They explained the entire procedure clearly,
+                                offered proper support during verification, and
+                                guided me until the final selection. A
+                                dependable consultancy for aviation jobs "
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="image-container">
+                            <img
+                                src="{% static 'images/vishisht.jpeg' %}"
+                                alt="Dhanush Lingam G "
+                                class="image-placeholder"
+                            />
+                        </div>
+                        <div class="card-content">
+                            <h3 class="student-name">B. P. VISHISHT</h3>
+                            <p class="student-role">
+                                BAGGAGE ASSISTANT- BANGALORE AIRPORT
+                            </p>
+                            <p class="testimonial-text">
+                                "From the initial application to the final
+                                placement, Big thanks to AspiraGlory for their
+                                awesome placement service! I'm super happy to
+                                share that I've been placed at the airport, and
+                                I couldn't have done it without their help. The
+                                process was smooth and well-managed. I highly
+                                recommend AspiraGlory to anyone seeking reliable
+                                and efficient placement services."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="image-container">
+                            <img
+                                src="{% static 'images/yashraj.jpeg' %}"
+                                alt="YASHRAJ NAGRAJ KALBHAIRAV"
+                                class="image-placeholder"
+                            />
+                        </div>
+                        <div class="card-content">
+                            <h3 class="student-name">
+                                YASHRAJ NAGRAJ KALBHAIRAV
+                            </h3>
+                            <p class="student-role">
+                                BAGGAGE ASSISTANT-BANGALORE AIRPORT
+                            </p>
+                            <p class="testimonial-text">
+                                "I am very thankful to AspiraGlory for helping
+                                me with my placement at the airport. The entire
+                                process was smooth and transparent, and the team
+                                guided me at every step with proper
+                                communication and support. They explained the
+                                job details clearly, helped me prepare for the
+                                interview, and ensured I got placed without any
+                                hassle."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="image-container">
+                            <img
+                                src="{% static 'images/tohid.jpeg' %}"
+                                alt="Tohid Nazeer Hulbanni"
+                                class="image-placeholder"
+                            />
+                        </div>
+                        <div class="card-content">
+                            <h3 class="student-name">Tohid Nazeer Hulbanni</h3>
+                            <p class="student-role">
+                                AIRPORT OPERATIONS-BANGALORE AIRPORT
+                            </p>
+                            <p class="testimonial-text">
+                                "I was impressed with the way Aspiraglory
+                                handled my profile. They helped me improve my
+                                communication, guided me through the required
+                                documentation, and ensured my placement happened
+                                without delay. The entire process felt smooth
+                                and trustworthy. Highly recommended for aviation
+                                job seekers. "
+                            </p>
+                        </div>
+                    </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
+{% endblock %}

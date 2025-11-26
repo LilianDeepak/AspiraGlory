@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}
+<title>Recruitment Process</title>
+{% endblock %}
+
+{% block content %}
+<main class="recruitment-process container">
+    <div style="padding-left: 55px; padding-right: 55px;" class="mb-5 mt-5">
+
+    <h2 class="text-center">Recruitment Process Overview</h2>
+    <p>
+        If there is any requirement in your company and you wish to recruit personnel of Indian Nationality from
+        <strong>Aspira Glory</strong>, please feel free to go through the overview of the Recruitment Process.
+        It is created to help you better understand the steps involved in the recruitment process. For any further assistance
+        and queries, feel free to contact us at the following email:
+        <a href="mailto:aspiraglory@gmail.com" class="email-link">aspiraglory@gmail.com</a>
+    </p>
+
+    <section class="process-steps">
+
+        <div class="recruitment-cards-container mt-5">
+            {% for step in steps %}
+                <div class="recruitment-card">
+                    <div class="recruitment-card-header" id="heading{{ forloop.counter }}">
+                        <h5 class="mb-0">{{ step.title }}</h5>
+                    </div>
+                    <div class="recruitment-card-body">
+                        <!-- Render the description with HTML content -->
+                        <p>{{ step.description|safe }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,717 @@
+{% extends 'base.html' %} {% load static %} {% block title %}
+<title>Our Courses - Aspira Glory</title>
+
+<style>
+    /* General Styles with Black, Blue, Light Yellow (#FFEA99) Theme */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #000000;
+        color: #ffffff;
+        overflow-x: hidden;
+    }
+
+    /* Floating Particles Background */
+    .particles-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.3;
+    }
+
+    .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: #ffea99;
+        border-radius: 50%;
+        animation: float 20s infinite;
+    }
+
+    @keyframes float {
+        0%,
+        100% {
+            transform: translateY(0) translateX(0);
+            opacity: 0;
+        }
+        10% {
+            opacity: 1;
+        }
+        90% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh) translateX(100px);
+            opacity: 0;
+        }
+    }
+
+    .courses-page {
+        padding-top: 80px;
+        background: #000000;
+        min-height: 100vh;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Section Title with Glow */
+    .section-title {
+        font-size: 2.8rem;
+        font-weight: 900;
+        color: #ffffff;
+        margin-bottom: 40px;
+        position: relative;
+        padding-bottom: 20px;
+        text-shadow: 0 0 30px rgba(255, 234, 153, 0.8);
+        animation: titlePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes titlePulse {
+        0%,
+        100% {
+            text-shadow: 0 0 30px rgba(255, 234, 153, 0.8);
+        }
+        50% {
+            text-shadow: 0 0 50px rgba(255, 234, 153, 1);
+        }
+    }
+
+    .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 5px;
+        background: linear-gradient(135deg, #ffea99 0%, #ffe066 100%);
+        border-radius: 3px;
+        box-shadow: 0 0 20px rgba(255, 234, 153, 0.6);
+        animation: lineExpand 2s ease-in-out infinite;
+    }
+
+    @keyframes lineExpand {
+        0%,
+        100% {
+            width: 120px;
+        }
+        50% {
+            width: 150px;
+        }
+    }
+
+    /* Page Header with Animated Background */
+    .page-header {
+        background: linear-gradient(
+            135deg,
+            #000000 0%,
+            #1e3c72 50%,
+            #000000 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+        padding: 80px 0;
+        margin-bottom: 60px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    @keyframes gradientShift {
+        0% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    .page-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 10px,
+            rgba(255, 234, 153, 0.03) 10px,
+            rgba(255, 234, 153, 0.03) 20px
+        );
+        pointer-events: none;
+    }
+
+    .page-header h1 {
+        color: #ffffff;
+        font-size: 3.5rem;
+        font-weight: 900;
+        margin-bottom: 20px;
+        text-shadow: 0 0 40px rgba(255, 234, 153, 0.8);
+    }
+
+    .page-header p {
+        color: #e0e0e0;
+        font-size: 1.2rem;
+        line-height: 1.9;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    /* Course Card Styles with Dynamic Effects */
+    .course-card {
+        background: linear-gradient(
+            135deg,
+            rgba(30, 60, 114, 0.8),
+            rgba(37, 99, 235, 0.6)
+        );
+        border-radius: 25px;
+        padding: 50px;
+        margin-bottom: 40px;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+        transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 3px solid #ffea99;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+    }
+
+    /* Shimmer Effect */
+    .course-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+            45deg,
+            transparent,
+            rgba(255, 234, 153, 0.3),
+            transparent
+        );
+        transform: rotate(45deg);
+        transition: all 0.8s ease;
+        opacity: 0;
+    }
+
+    .course-card:hover::before {
+        left: 100%;
+        opacity: 1;
+    }
+
+    /* Top Line Effect */
+    .course-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(135deg, #ffea99 0%, #ffe066 100%);
+        transform: scaleX(0);
+        transition: transform 0.5s ease;
+        box-shadow: 0 0 20px rgba(255, 234, 153, 0.8);
+    }
+
+    .course-card:hover::after {
+        transform: scaleX(1);
+    }
+
+    .course-card:hover {
+        transform: translateY(-20px) scale(1.02) rotateX(2deg);
+        box-shadow: 0 30px 80px rgba(255, 234, 153, 0.6);
+        background: linear-gradient(135deg, #ffea99, #ffe066);
+        border-color: #2563eb;
+    }
+
+    .course-card:hover .course-title,
+    .course-card:hover .course-description,
+    .course-card:hover .detail-label,
+    .course-card:hover .detail-content,
+    .course-card:hover .training-modules h5,
+    .course-card:hover .training-modules ul,
+    .course-card:hover .placement-highlight p {
+        color: #000000 !important;
+    }
+
+    .course-card:hover .detail-box {
+        background: rgba(0, 0, 0, 0.1);
+        border-left-color: #2563eb;
+    }
+
+    .course-card:hover .training-modules {
+        background: rgba(0, 0, 0, 0.1);
+    }
+
+    .course-card:hover .placement-highlight {
+        background: rgba(0, 0, 0, 0.15);
+        border-color: #2563eb;
+    }
+
+    .course-card:hover .placement-highlight strong {
+        color: #1e3c72 !important;
+    }
+
+    /* Course Icon Animation */
+    .course-icon {
+        font-size: 5rem;
+        margin-bottom: 25px;
+        display: inline-block;
+        animation: iconFloat 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 20px rgba(255, 234, 153, 0.8));
+        transition: all 0.5s ease;
+    }
+
+    @keyframes iconFloat {
+        0%,
+        100% {
+            transform: translateY(0) rotate(0deg);
+        }
+        33% {
+            transform: translateY(-20px) rotate(5deg);
+        }
+        66% {
+            transform: translateY(-10px) rotate(-5deg);
+        }
+    }
+
+    .course-card:hover .course-icon {
+        transform: scale(1.3) rotate(360deg);
+        filter: drop-shadow(0 0 30px rgba(30, 60, 114, 0.8));
+    }
+
+    .course-title {
+        color: #ffea99;
+        font-size: 2rem;
+        font-weight: 900;
+        margin-bottom: 25px;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        transition: color 0.3s ease;
+    }
+
+    .course-description {
+        color: #ffffff;
+        line-height: 1.9;
+        margin-bottom: 30px;
+        font-size: 1.1rem;
+        transition: color 0.3s ease;
+    }
+
+    /* Course Details Boxes */
+    .course-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 25px;
+        margin-top: 25px;
+    }
+
+    .detail-box {
+        background: rgba(255, 234, 153, 0.15);
+        border-left: 5px solid #ffea99;
+        padding: 20px 25px;
+        border-radius: 12px;
+        flex: 1;
+        min-width: 250px;
+        transition: all 0.4s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .detail-box:hover {
+        transform: translateX(10px);
+        box-shadow: 0 8px 25px rgba(255, 234, 153, 0.4);
+    }
+
+    .detail-label {
+        color: #ffea99;
+        font-weight: 900;
+        font-size: 1rem;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+        display: block;
+        letter-spacing: 1px;
+        transition: color 0.3s ease;
+    }
+
+    .detail-content {
+        color: #ffffff;
+        font-size: 1.05rem;
+        line-height: 1.8;
+        transition: color 0.3s ease;
+    }
+
+    /* Training Modules */
+    .training-modules {
+        margin-top: 25px;
+        padding: 25px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 15px;
+        border: 2px solid rgba(255, 234, 153, 0.3);
+        transition: all 0.4s ease;
+    }
+
+    .training-modules:hover {
+        border-color: #ffea99;
+        box-shadow: 0 0 30px rgba(255, 234, 153, 0.3);
+    }
+
+    .training-modules h5 {
+        color: #ffea99;
+        font-weight: 900;
+        margin-bottom: 20px;
+        font-size: 1.3rem;
+        transition: color 0.3s ease;
+    }
+
+    .training-modules ul {
+        color: #ffffff;
+        line-height: 2;
+        margin-bottom: 0;
+        transition: color 0.3s ease;
+    }
+
+    .training-modules ul li {
+        margin-bottom: 10px;
+        position: relative;
+        padding-left: 25px;
+    }
+
+    .training-modules ul li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #ffea99;
+        font-weight: 900;
+        font-size: 1.2rem;
+    }
+
+    /* Placement Highlight */
+    .placement-highlight {
+        background: rgba(255, 234, 153, 0.2);
+        border: 3px solid #ffea99;
+        padding: 20px 25px;
+        border-radius: 15px;
+        margin-top: 25px;
+        transition: all 0.4s ease;
+        box-shadow: 0 5px 20px rgba(255, 234, 153, 0.2);
+    }
+
+    .placement-highlight:hover {
+        transform: scale(1.02);
+        box-shadow: 0 8px 30px rgba(255, 234, 153, 0.4);
+    }
+
+    .placement-highlight p {
+        color: #ffffff;
+        margin: 0;
+        font-weight: 600;
+        font-size: 1.05rem;
+        transition: color 0.3s ease;
+    }
+
+    .placement-highlight strong {
+        color: #ffea99;
+        transition: color 0.3s ease;
+    }
+
+    /* Fade-in animations */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+        transition: all 1s ease;
+    }
+
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .page-header h1 {
+            font-size: 2.2rem;
+        }
+
+        .page-header p {
+            font-size: 1rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+        }
+
+        .course-card {
+            padding: 30px 20px;
+        }
+
+        .course-title {
+            font-size: 1.6rem;
+        }
+
+        .course-icon {
+            font-size: 3.5rem;
+        }
+
+        .detail-box {
+            min-width: 100%;
+        }
+    }
+</style>
+
+{% endblock %} {% block content %}
+
+<!-- Floating Particles Background -->
+<div class="particles-bg">
+    <div class="particle" style="left: 5%; animation-delay: 0s"></div>
+    <div class="particle" style="left: 15%; animation-delay: 2s"></div>
+    <div class="particle" style="left: 25%; animation-delay: 4s"></div>
+    <div class="particle" style="left: 35%; animation-delay: 1s"></div>
+    <div class="particle" style="left: 45%; animation-delay: 3s"></div>
+    <div class="particle" style="left: 55%; animation-delay: 5s"></div>
+    <div class="particle" style="left: 65%; animation-delay: 2.5s"></div>
+    <div class="particle" style="left: 75%; animation-delay: 4.5s"></div>
+    <div class="particle" style="left: 85%; animation-delay: 1.5s"></div>
+    <div class="particle" style="left: 95%; animation-delay: 3.5s"></div>
+</div>
+
+<div class="courses-page">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1 class="text-center fade-in">
+                COURSES – AspiraGlory Aviation Training Institute
+            </h1>
+            <p class="text-center fade-in">
+                Each program at AspiraGlory is designed to transform students
+                into confident, industry-ready aviation professionals. Our
+                courses blend practical airport training, personality
+                development, and structured placement support to help you begin
+                a successful career in the fast-growing aviation and hospitality
+                sector.
+            </p>
+        </div>
+    </div>
+
+    <!-- Courses Section -->
+    <section class="container pb-5">
+        <!-- Course 1: Cabin Crew / Airhostess Training -->
+        <div class="course-card fade-in">
+            <span class="course-icon">✈️</span>
+            <h3 class="course-title">CABIN CREW / AIRHOSTESS TRAINING</h3>
+            <p class="course-description">
+                Step into the world of luxury aviation with our
+                industry-oriented Cabin Crew / Airhostess Training program. This
+                course prepares students for high-standard in-flight service,
+                safety responsibilities, grooming excellence, and world-class
+                hospitality skills. We focus on communication, passenger
+                handling, personality development, and interview mastery to
+                ensure you shine during airline recruitment.
+            </p>
+
+            <div class="course-details">
+                <div class="detail-box">
+                    <span class="detail-label">Eligibility & Duration</span>
+                    <div class="detail-content">
+                        <strong>Age:</strong> 18 to 27 years<br />
+                        <strong>Qualification:</strong> Minimum 10+2<br />
+                        <strong>Duration:</strong> 6 Months
+                    </div>
+                </div>
+            </div>
+
+            <div class="placement-highlight">
+                <p>
+                    <strong>Placement Support:</strong> We assist students with
+                    airline interview preparation, grooming sessions, and
+                    placement alignment with leading carriers.
+                </p>
+            </div>
+        </div>
+
+        <!-- Course 2: Airlines Ground Staff Training -->
+        <div class="course-card fade-in">
+            <span class="course-icon">🎫</span>
+            <h3 class="course-title">AIRLINES GROUND STAFF TRAINING</h3>
+            <p class="course-description">
+                Our comprehensive Ground Staff program prepares students for
+                real airport roles with hands-on exposure and industry-relevant
+                training. Students gain operational knowledge, grooming,
+                confidence, and professional communication skills required for
+                day-to-day airport responsibilities.
+            </p>
+
+            <div class="training-modules">
+                <h5>Training Includes:</h5>
+                <ul>
+                    <li>Check-in & Boarding Operations</li>
+                    <li>Baggage Handling & Ramp Operations</li>
+                    <li>Basic Security Training (BASSICS)</li>
+                    <li>Customer Service & Communication</li>
+                    <li>Airport Operations & Passenger Assistance</li>
+                </ul>
+            </div>
+
+            <div class="course-details">
+                <div class="detail-box">
+                    <span class="detail-label">Eligibility & Duration</span>
+                    <div class="detail-content">
+                        <strong>Qualification:</strong> Minimum 10+2<br />
+                        <strong>Duration:</strong> 3 Months
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course 3: Retail & Customer Service Training -->
+        <div class="course-card fade-in">
+            <span class="course-icon">🛍️</span>
+            <h3 class="course-title">RETAIL & CUSTOMER SERVICE TRAINING</h3>
+            <p class="course-description">
+                This program prepares students for dynamic, fast-paced roles
+                across airport retail outlets, duty-free stores, and premium
+                customer service counters. Training includes sales skills,
+                product knowledge, POS handling, communication, and professional
+                etiquette.
+            </p>
+
+            <div class="course-details">
+                <div class="detail-box">
+                    <span class="detail-label">Eligibility & Duration</span>
+                    <div class="detail-content">
+                        <strong>Qualification:</strong> Minimum 10th/12th<br />
+                        <strong>Duration:</strong> 2 Months
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course 4: Airport Administration & Helpdesk Operations -->
+        <div class="course-card fade-in">
+            <span class="course-icon">💼</span>
+            <h3 class="course-title">
+                AIRPORT ADMINISTRATION & HELPDESK OPERATIONS
+            </h3>
+            <p class="course-description">
+                Learn the essentials of airport office support, administrative
+                control, documentation, ticketing coordination, MIS reporting,
+                and passenger query handling. This course is ideal for students
+                seeking stable airport indoor roles with structured career
+                growth.
+            </p>
+
+            <div class="course-details">
+                <div class="detail-box">
+                    <span class="detail-label">Eligibility & Duration</span>
+                    <div class="detail-content">
+                        <strong>Qualification:</strong> Minimum 10+2<br />
+                        <strong>Duration:</strong> 2 Months
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course 5: Airport Driver Training -->
+        <div class="course-card fade-in">
+            <span class="course-icon">🚗</span>
+            <h3 class="course-title">AIRPORT DRIVER TRAINING</h3>
+            <p class="course-description">
+                Specialized training for licensed candidates aiming to work as
+                airport utility vehicle operators, buggy drivers, ramp drivers,
+                and equipment handlers. We focus on safety protocols, apron
+                rules, airport driving procedures, and communication skills.
+            </p>
+
+            <div class="course-details">
+                <div class="detail-box">
+                    <span class="detail-label">Eligibility & Duration</span>
+                    <div class="detail-content">
+                        <strong>Requirement:</strong> Valid Driving License<br />
+                        <strong>Duration:</strong> 1 Month
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course 6: Cargo, Logistics & Utility Training -->
+        <div class="course-card fade-in">
+            <span class="course-icon">📦</span>
+            <h3 class="course-title">CARGO, LOGISTICS & UTILITY TRAINING</h3>
+            <p class="course-description">
+                Gain practical knowledge of airport cargo operations, packaging,
+                material handling, documentation, DG awareness, scanning,
+                loading/offloading, warehouse management, and utility tasks.
+                This program is perfect for students seeking structured, stable
+                careers in cargo agencies and airport logistics partners.
+            </p>
+
+            <div class="course-details">
+                <div class="detail-box">
+                    <span class="detail-label">Eligibility & Duration</span>
+                    <div class="detail-content">
+                        <strong>Qualification:</strong> Minimum 10th/12th<br />
+                        <strong>Duration:</strong> 2 Months
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course 7: Hospitality Management & Airport Lounge Training -->
+        <div class="course-card fade-in">
+            <span class="course-icon">🏨</span>
+            <h3 class="course-title">
+                HOSPITALITY MANAGEMENT & AIRPORT LOUNGE TRAINING
+            </h3>
+            <p class="course-description">
+                This course prepares students for premium airport hospitality
+                roles, including lounge services, guest handling, front desk
+                operations, F&B service, and VIP interaction. Students learn
+                grooming, etiquette, communication, serving standards, and guest
+                experience management.
+            </p>
+
+            <div class="course-details">
+                <div class="detail-box">
+                    <span class="detail-label">Eligibility & Duration</span>
+                    <div class="detail-content">
+                        <strong>Qualification:</strong> Minimum 10+2<br />
+                        <strong>Duration:</strong> 3 Months
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    // Intersection Observer for fade-in animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+        });
+    }, observerOptions);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const fadeElements = document.querySelectorAll(".fade-in");
+        fadeElements.forEach((el) => observer.observe(el));
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}<title>Server Error — AspiraGlory</title>{% endblock %}
+{% block content %}
+<section style="padding:80px 20px; text-align:center">
+  <h1 style="font-size:2rem; color:#1e3c72; margin-bottom:10px">Something went wrong</h1>
+  <p style="color:#475569; max-width:640px; margin:0 auto 20px">
+    Our team has been notified. Please try again later or go back home.
+  </p>
+  <a href="{% url 'welcome' %}" class="btn btn-primary">Go to Home</a>
+</section>
+{% endblock %}

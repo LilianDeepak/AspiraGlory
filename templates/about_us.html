@@ -1,0 +1,815 @@
+{% extends 'base.html' %} {% load static %} {% block title %}
+<title>About Us - Aspira Glory</title>
+
+<style>
+    /* General Styles with Black, Blue, Yellow Theme */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #000000;
+        color: #ffffff;
+        overflow-x: hidden;
+    }
+
+    /* Floating Particles Background */
+    .particles-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.3;
+    }
+
+    .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: #fbbf24;
+        border-radius: 50%;
+        animation: float 20s infinite;
+    }
+
+    @keyframes float {
+        0%,
+        100% {
+            transform: translateY(0) translateX(0);
+            opacity: 0;
+        }
+        10% {
+            opacity: 1;
+        }
+        90% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh) translateX(100px);
+            opacity: 0;
+        }
+    }
+
+    .about-page {
+        padding-top: 80px;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Section Title with Glow Effect */
+    .section-title {
+        font-size: 2.8rem;
+        font-weight: 900;
+        color: #ffffff;
+        margin-bottom: 40px;
+        position: relative;
+        padding-bottom: 20px;
+        text-shadow: 0 0 30px rgba(251, 191, 36, 0.8);
+        animation: titlePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes titlePulse {
+        0%,
+        100% {
+            text-shadow: 0 0 30px rgba(251, 191, 36, 0.8);
+        }
+        50% {
+            text-shadow: 0 0 50px rgba(251, 191, 36, 1);
+        }
+    }
+
+    .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 5px;
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        border-radius: 3px;
+        box-shadow: 0 0 20px rgba(251, 191, 36, 0.6);
+        animation: lineExpand 2s ease-in-out infinite;
+    }
+
+    @keyframes lineExpand {
+        0%,
+        100% {
+            width: 120px;
+        }
+        50% {
+            width: 150px;
+        }
+    }
+
+    .para-stretch {
+        line-height: 1.9;
+        text-align: justify;
+        color: #e0e0e0;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+
+    /* Page Header with Animated Background */
+    .page-header {
+        background: linear-gradient(
+            135deg,
+            #000000 0%,
+            #1e3c72 50%,
+            #000000 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+        padding: 80px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    @keyframes gradientShift {
+        0% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    .page-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 10px,
+            rgba(251, 191, 36, 0.03) 10px,
+            rgba(251, 191, 36, 0.03) 20px
+        );
+        pointer-events: none;
+    }
+
+    .page-header h1 {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #ffffff;
+        text-shadow: 0 0 40px rgba(251, 191, 36, 0.8);
+        margin-bottom: 20px;
+    }
+
+    .page-header p {
+        font-size: 1.5rem;
+        color: #fbbf24;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Header Image Styling */
+    .header-image-wrapper {
+        position: relative;
+        display: inline-block;
+        animation: logoFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes logoFloat {
+        0%,
+        100% {
+            transform: translateY(0) rotate(0deg);
+        }
+        25% {
+            transform: translateY(-15px) rotate(3deg);
+        }
+        50% {
+            transform: translateY(-25px) rotate(0deg);
+        }
+        75% {
+            transform: translateY(-15px) rotate(-3deg);
+        }
+    }
+
+    .header-logo {
+        max-width: 100%;
+        height: auto;
+        max-height: 300px;
+        filter: drop-shadow(0 0 30px rgba(251, 191, 36, 0.8));
+        transition: all 0.6s ease;
+    }
+
+    .header-logo:hover {
+        transform: scale(1.1) rotate(5deg);
+        filter: drop-shadow(0 0 50px rgba(251, 191, 36, 1));
+    }
+
+    /* About Company Section */
+    .about-company-section {
+        padding: 80px 0;
+        background: linear-gradient(135deg, #000000 0%, #1e3c72 100%);
+        position: relative;
+    }
+
+    .about-company-section::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 40%;
+        height: 100%;
+        background: linear-gradient(
+            135deg,
+            transparent,
+            rgba(37, 99, 235, 0.1)
+        );
+        pointer-events: none;
+    }
+
+    .about-image-wrapper {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        border: 3px solid #fbbf24;
+        box-shadow: 0 20px 60px rgba(251, 191, 36, 0.4);
+        transition: all 0.6s ease;
+        background: rgba(30, 60, 114, 0.3);
+        min-height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .about-image-wrapper::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+            45deg,
+            transparent,
+            rgba(251, 191, 36, 0.3),
+            transparent
+        );
+        transform: rotate(45deg);
+        transition: all 0.8s ease;
+        opacity: 0;
+    }
+
+    .about-image-wrapper:hover::before {
+        left: 100%;
+        opacity: 1;
+    }
+
+    .about-image-wrapper img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 0.6s ease;
+    }
+
+    /* Image loading error styling */
+    .about-image-wrapper.img-error::after {
+        content: "✈️ AspiraGlory Aviation Training";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #fbbf24;
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .about-image-wrapper:hover {
+        transform: scale(1.05) rotate(2deg);
+        box-shadow: 0 30px 80px rgba(251, 191, 36, 0.6);
+        border-color: #2563eb;
+    }
+
+    .about-image-wrapper:hover img {
+        transform: scale(1.1);
+    }
+
+    /* Vision & Mission Section */
+    .vision-mission-section {
+        padding: 80px 0;
+        background: linear-gradient(
+            135deg,
+            #1e3c72 0%,
+            #000000 50%,
+            #1e3c72 100%
+        );
+        position: relative;
+        overflow: hidden;
+    }
+
+    .vision-mission-section::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+            circle,
+            rgba(251, 191, 36, 0.05) 0%,
+            transparent 70%
+        );
+        animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+        0% {
+            transform: rotate(0deg);
+        }
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .vm-card {
+        background: linear-gradient(
+            135deg,
+            rgba(30, 60, 114, 0.8),
+            rgba(37, 99, 235, 0.6)
+        );
+        border-radius: 20px;
+        padding: 50px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        transition: all 0.6s ease;
+        height: 100%;
+        border: 3px solid #fbbf24;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+    }
+
+    .vm-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(251, 191, 36, 0.3),
+            transparent
+        );
+        transition: left 0.8s ease;
+    }
+
+    .vm-card:hover::before {
+        left: 100%;
+    }
+
+    .vm-card:hover {
+        transform: translateY(-20px) scale(1.05) rotate(-2deg);
+        box-shadow: 0 30px 70px rgba(251, 191, 36, 0.5);
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        border-color: #2563eb;
+    }
+
+    .vm-card:hover h3,
+    .vm-card:hover p {
+        color: #000000 !important;
+    }
+
+    .vm-icon {
+        font-size: 5rem;
+        margin-bottom: 25px;
+        display: block;
+        filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.8));
+        animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    .vm-card h3 {
+        color: #fbbf24;
+        font-weight: 900;
+        margin-bottom: 25px;
+        font-size: 2rem;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        transition: color 0.3s ease;
+    }
+
+    .vm-card p {
+        color: #ffffff;
+        transition: color 0.3s ease;
+    }
+
+    /* Why Choose Us Section */
+    .why-choose-section {
+        padding: 80px 0;
+        background: linear-gradient(
+            135deg,
+            #000000 0%,
+            #1e3c72 50%,
+            #000000 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+    }
+
+    .why-card {
+        background: linear-gradient(
+            135deg,
+            rgba(30, 60, 114, 0.9),
+            rgba(37, 99, 235, 0.7)
+        );
+        border-radius: 20px;
+        padding: 40px 30px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        transition: all 0.5s ease;
+        height: 100%;
+        border: 2px solid #fbbf24;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+    }
+
+    .why-card::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+            45deg,
+            transparent,
+            rgba(251, 191, 36, 0.2),
+            transparent
+        );
+        transform: rotate(45deg);
+        transition: all 0.8s ease;
+    }
+
+    .why-card:hover::after {
+        right: 100%;
+    }
+
+    .why-card:hover {
+        transform: translateY(-20px) scale(1.08) rotateX(5deg);
+        box-shadow: 0 25px 60px rgba(251, 191, 36, 0.6);
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        border-color: #2563eb;
+    }
+
+    .why-card:hover h4,
+    .why-card:hover p {
+        color: #000000 !important;
+    }
+
+    .why-icon {
+        font-size: 4rem;
+        margin-bottom: 25px;
+        display: block;
+        animation: float 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 15px rgba(251, 191, 36, 0.7));
+    }
+
+    @keyframes float {
+        0%,
+        100% {
+            transform: translateY(0) rotate(0deg);
+        }
+        33% {
+            transform: translateY(-15px) rotate(5deg);
+        }
+        66% {
+            transform: translateY(-8px) rotate(-5deg);
+        }
+    }
+
+    .why-card h4 {
+        color: #fbbf24;
+        font-weight: 900;
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        transition: color 0.3s ease;
+    }
+
+    .why-card p {
+        color: #ffffff;
+        line-height: 1.8;
+        margin: 0;
+        font-size: 1.05rem;
+        transition: color 0.3s ease;
+    }
+
+    /* Fade-in animations */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 1s ease;
+    }
+
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .page-header h1 {
+            font-size: 2.5rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+        }
+
+        .vm-card,
+        .why-card {
+            padding: 30px 20px;
+            margin-bottom: 20px;
+        }
+
+        .vm-icon,
+        .why-icon {
+            font-size: 3rem;
+        }
+    }
+</style>
+
+{% endblock %} {% block content %}
+
+<!-- Floating Particles Background -->
+<div class="particles-bg">
+    <div class="particle" style="left: 10%; animation-delay: 0s"></div>
+    <div class="particle" style="left: 20%; animation-delay: 2s"></div>
+    <div class="particle" style="left: 30%; animation-delay: 4s"></div>
+    <div class="particle" style="left: 40%; animation-delay: 1s"></div>
+    <div class="particle" style="left: 50%; animation-delay: 3s"></div>
+    <div class="particle" style="left: 60%; animation-delay: 5s"></div>
+    <div class="particle" style="left: 70%; animation-delay: 2.5s"></div>
+    <div class="particle" style="left: 80%; animation-delay: 4.5s"></div>
+    <div class="particle" style="left: 90%; animation-delay: 1.5s"></div>
+</div>
+
+<!-- Page Header -->
+<div class="about-page">
+    <div class="page-header">
+        <div class="container">
+            <h1 class="text-center fw-bold fade-in">About AspiraGlory</h1>
+            <p class="lead text-center fade-in">
+                -----------A COMMIT TO GROWTH----------
+            </p>
+        </div>
+    </div>
+
+    <!-- About Company Section -->
+    <section class="about-company-section">
+        <div class="container">
+            <h2 class="section-title text-center fade-in">
+                Welcome to AspiraGlory
+            </h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0 fade-in">
+                    <p class="para-stretch">
+                        AspiraGlory is a dedicated aviation training and
+                        placement institute driven by a single purpose — to
+                        transform ambitious learners into confident, skilled,
+                        and industry-ready professionals for the fast-growing
+                        airport sector.
+                    </p>
+                    <p class="para-stretch">
+                        With a strong student-first philosophy and a trusted
+                        network of airport service partners, we offer practical
+                        training, personality development, soft-skills
+                        enhancement, and transparent placement support that
+                        truly prepares learners for real-world challenges.
+                    </p>
+                    <p class="para-stretch">
+                        Our programs are carefully designed to help students
+                        build successful careers in various fields, including
+                        Inflight Services, Ground Staff Services, Customer
+                        Service, Airport Operations, Hospitality, Retail,
+                        Baggage Handling, Lounge Services, and other essential
+                        airport roles.
+                    </p>
+                    <p class="para-stretch">
+                        At AspiraGlory, we don't just train — we mentor, guide,
+                        and empower you to discover your potential, gain
+                        industry confidence, and step into a rewarding aviation
+                        career with clarity, pride, and purpose.
+                    </p>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <div class="about-image-wrapper" id="aboutImageWrapper">
+                        <img
+                            src="{% static 'images/about_us.jpeg' %}"
+                            alt="AspiraGlory Aviation Training"
+                            class="img-fluid"
+                            id="aboutImage"
+                            onerror="handleImageError(this)"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section class="vision-mission-section">
+        <div class="container">
+            <h2 class="section-title text-center fade-in">
+                Our Vision & Mission
+            </h2>
+            <div class="row">
+                <!-- Mission -->
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="vm-card fade-in">
+                        <span class="vm-icon">🚀</span>
+                        <h3>Our Mission</h3>
+                        <p class="para-stretch">
+                            Our mission is to empower students with world-class
+                            aviation knowledge, industry-ready skills, and the
+                            confidence to excel in the global airport ecosystem.
+                            We aim to transform ambitious learners into polished
+                            professionals through structured training, dedicated
+                            mentorship, and real-time exposure to airport
+                            operations.
+                        </p>
+                        <p class="para-stretch mt-3">
+                            AspiraGlory is committed to ensuring that every
+                            trainee becomes competent, responsible, and
+                            service-focused — ready to contribute to India's
+                            growing aviation sector with excellence and
+                            integrity.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Vision -->
+                <div class="col-lg-6">
+                    <div class="vm-card fade-in">
+                        <span class="vm-icon">🎯</span>
+                        <h3>Our Vision</h3>
+                        <p class="para-stretch">
+                            Our vision is to become India's most trusted and
+                            career-focused aviation training institute, shaping
+                            the next generation of airport and airline
+                            professionals. We aspire to build a legacy of
+                            creating skilled talent who uphold safety,
+                            hospitality, and efficiency — the three pillars of
+                            aviation.
+                        </p>
+                        <p class="para-stretch mt-3">
+                            By continuously upgrading our training standards and
+                            placement support, we aim to bridge the gap between
+                            students and real-world industry opportunities
+                            across airports, lounges, retail, customer service,
+                            and operational roles nationwide.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-section">
+        <div class="container">
+            <h2 class="section-title text-center fade-in">
+                Why Choose AspiraGlory
+            </h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="why-card fade-in">
+                        <span class="why-icon">✈️</span>
+                        <h4>Industry-Relevant, Future-Ready Training</h4>
+                        <p>
+                            Our courses are designed around real airport job
+                            roles — from Ground Staff and CSA to Airport Retail,
+                            Hospitality, Lounge Services, and Airline Support.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="why-card fade-in">
+                        <span class="why-icon">👨‍🏫</span>
+                        <h4>Expert Trainers Who Shape Careers</h4>
+                        <p>
+                            AspiraGlory's trainers bring years of experience in
+                            aviation, airport operations, and customer service.
+                            They don't just teach — they mentor.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="why-card fade-in">
+                        <span class="why-icon">🤝</span>
+                        <h4>Transparent & Ethical Placement Support</h4>
+                        <p>
+                            We believe in honesty, clarity, and genuine support.
+                            Students receive end-to-end placement assistance
+                            without false promises.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="why-card fade-in">
+                        <span class="why-icon">💼</span>
+                        <h4>
+                            Soft Skills, Communication & Personality Development
+                        </h4>
+                        <p>
+                            Success at airports is about more than technical
+                            knowledge. We help students build confidence,
+                            grooming, and professional etiquette.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="why-card fade-in">
+                        <span class="why-icon">💰</span>
+                        <h4>Affordable. Accessible. Student-Focused.</h4>
+                        <p>
+                            We offer quality aviation training with flexible
+                            payment options and a friendly learning environment.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="why-card fade-in">
+                        <span class="why-icon">⭐</span>
+                        <h4>A Track Record of Real Success Stories</h4>
+                        <p>
+                            Many AspiraGlory students are now working at leading
+                            airports, retail chains, and aviation service
+                            companies.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    // Handle image loading error
+    function handleImageError(img) {
+        console.error("Image failed to load:", img.src);
+        const wrapper = document.getElementById("aboutImageWrapper");
+        if (wrapper) {
+            wrapper.classList.add("img-error");
+            img.style.display = "none";
+        }
+    }
+
+    // Intersection Observer for fade-in animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+        });
+    }, observerOptions);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const fadeElements = document.querySelectorAll(".fade-in");
+        fadeElements.forEach((el) => observer.observe(el));
+
+        // Debug: Check if image loads
+        const aboutImg = document.getElementById("aboutImage");
+        if (aboutImg) {
+            aboutImg.addEventListener("load", function () {
+                console.log("Image loaded successfully!");
+            });
+        }
+    });
+</script>
+
+{% endblock %}

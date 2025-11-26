@@ -1,0 +1,62 @@
+ <!-- Modal -->
+        <div class="modal fade" id="applyModal{{ job.id }}" tabindex="-1" aria-labelledby="applyModalLabel{{ job.id }}" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                   {% if submission_unsuccessful %}
+                    <!-- Job already applied -->
+                        <!-- Thank You Message -->
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="applyModalLabel{{ job.id }}">Thank You</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p>Job Already Applied!</p>
+                            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Go Back</button>
+                        </div>
+                   {% elif submission_success and submitted_job_id == job.id %}
+                        <!-- Thank You Message -->
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="applyModalLabel{{ job.id }}">Thank You</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p>Thank you for your submission!</p>
+                            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Go Back</button>
+                        </div>
+                    {% else %}
+                        <!-- Application Form -->
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="applyModalLabel{{ job.id }}">Apply for {{ job.title }}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form method="post" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <input type="hidden" name="job_id" value="{{ job.id }}">
+                                <div class="mb-3">
+                                    <label for="firstName{{ job.id }}" class="form-label">First Name*</label>
+                                    <input type="text" class="form-control" id="firstName{{ job.id }}" name="first_name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="lastName{{ job.id }}" class="form-label">Last Name*</label>
+                                    <input type="text" class="form-control" id="lastName{{ job.id }}" name="last_name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email{{ job.id }}" class="form-label">Email*</label>
+                                    <input type="email" class="form-control" id="email{{ job.id }}" name="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="exp_india{{ job.id }}" class="form-label">Experience in India*</label>
+                                    <input type="text" class="form-control" id="exp_india{{ job.id }}" name="exp_india" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="cv{{ job.id }}" class="form-label">Upload CV</label>
+                                    <input type="file" class="form-control" id="cv{{ job.id }}" name="cv">
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Submit Application</button>
+                            </form>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
